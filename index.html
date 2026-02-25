@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Viking Barber – Erbil</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@400;600&family=Poppins:wght@400;500;600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --gold: #c9a84c; --dark: #0d0b08; --dark2: #1a1510; --cream: #e8dcc8; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--dark); color: var(--cream); font-family: 'Poppins', sans-serif; direction: ltr !important; }
+
+  /* ── NAV ── centered, always locked */
+  nav {
+    direction: ltr !important;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 1rem 2.5rem;
+    background: rgba(13,11,8,0.98);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    position: sticky; top: 0; z-index: 100; gap: 0.5rem;
+    text-align: center;
+  }
+  .nav-left { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; }
+  .nav-logo { font-family: 'Cinzel Decorative', serif; color: var(--gold); font-size: 1.2rem; letter-spacing: 0.08em; white-space: nowrap; }
+  .lang-switcher { display: flex; flex-direction: row; gap: 0.4rem; }
+  .lang-btn {
+    background: transparent; border: 1px solid rgba(201,168,76,0.3);
+    color: rgba(232,220,200,0.7); font-size: 0.82rem; padding: 0.22rem 0.8rem;
+    cursor: pointer; font-family: 'Poppins', sans-serif; transition: all 0.2s;
+    border-radius: 2px; white-space: nowrap; line-height: 1.7; font-weight: 500;
+  }
+  .lang-btn.active, .lang-btn:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.08); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+  .nav-links a { font-family: 'Poppins', sans-serif; font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(232,220,200,0.7); text-decoration: none; transition: color 0.2s; font-weight: 500; }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  .hero { padding: 6rem 2rem 5rem; text-align: center; background: radial-gradient(ellipse at 50% 0%, rgba(201,168,76,0.13) 0%, transparent 60%), var(--dark); border-bottom: 1px solid rgba(201,168,76,0.12); }
+  .hero-tag { font-family: 'Poppins', sans-serif; font-size: 0.95rem; letter-spacing: 0.25em; color: var(--gold); text-transform: uppercase; margin-bottom: 1.5rem; font-weight: 500; }
+  .hero-title { font-family: 'Cinzel Decorative', serif; font-size: clamp(4rem, 13vw, 7rem); color: transparent; background: linear-gradient(180deg, #f0d080 0%, #c9a84c 55%, #8b6914 100%); -webkit-background-clip: text; background-clip: text; line-height: 1; }
+  .hero-sub { font-family: 'Cinzel Decorative', serif; font-size: clamp(1.3rem, 4vw, 2.2rem); color: #9b2020; letter-spacing: 0.35em; margin-top: 0.4rem; }
+  .hero-divider { width: 60px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 1.8rem auto; }
+  .hero-tagline { font-family: 'Poppins', sans-serif; color: rgba(232,220,200,0.8); font-size: 1.25rem; margin-bottom: 2.5rem; font-weight: 400; }
+  .hero-btns { display: flex; flex-direction: column; gap: 1rem; align-items: center; }
+
+  /* ── BUTTONS ── */
+  .btn { width: 260px; text-align: center; padding: 1rem 2.5rem; font-family: 'Poppins', sans-serif; font-size: 1rem; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; cursor: pointer; border: none; transition: all 0.25s; display: inline-block; clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 700; }
+  .btn-gold { background: linear-gradient(135deg, #c9a84c, #8b6914); color: var(--dark); }
+  .btn-gold:hover { background: linear-gradient(135deg, #f0d080, #c9a84c); transform: translateY(-2px); }
+  .btn-outline { background: transparent; color: var(--gold); border: 1px solid rgba(201,168,76,0.6); }
+  .btn-outline:hover { background: rgba(201,168,76,0.08); transform: translateY(-2px); }
+
+  /* ── SERVICES — 2 fixed columns, fixed row height, nothing moves ── */
+  .section { padding: 5rem 2.5rem; max-width: 1050px; margin: 0 auto; }
+  .sec-header { text-align: center; margin-bottom: 3rem; }
+  .sec-title { font-family: 'Cinzel Decorative', serif; color: var(--gold); font-size: 2.2rem; margin-bottom: 0.6rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sec-sub { font-family: 'Poppins', sans-serif; color: rgba(232,220,200,0.6); font-size: 1.1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 400; }
+
+  .services { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid rgba(201,168,76,0.12); overflow: hidden; }
+  .srv {
+    background: var(--dark2);
+    height: 88px !important;
+    min-height: 88px !important;
+    max-height: 88px !important;
+    display: flex; align-items: center;
+    direction: ltr !important;
+    gap: 1.2rem; padding: 0 1.4rem;
+    overflow: hidden !important;
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+    border-right: 1px solid rgba(201,168,76,0.1);
+    transition: background 0.2s;
+  }
+  .srv:nth-child(even) { border-right: none; }
+  .srv:nth-last-child(-n+2) { border-bottom: none; }
+  .srv:hover { background: #1e1810; }
+
+  .srv-icon-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.45rem; flex-shrink: 0; width: 54px; }
+  .srv-icon { font-size: 1.75rem; line-height: 1; }
+  .srv-price { font-family: 'Cinzel Decorative', serif; color: var(--gold); font-size: 0.68rem; white-space: nowrap; text-align: center; border-top: 1px solid rgba(201,168,76,0.22); padding-top: 0.35rem; width: 100%; }
+
+  .srv-text { flex: 1; min-width: 0; overflow: hidden; }
+  .srv-name { font-family: 'Poppins', sans-serif; font-size: 1.05rem; font-weight: 600; color: #f0e8d5; margin-bottom: 0.25rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.3; }
+  .srv-desc { font-family: 'Poppins', sans-serif; color: rgba(232,220,200,0.62); font-size: 0.88rem; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.3; }
+
+  /* Arabic/Kurdish: slightly smaller so text fits fixed boxes, use Noto Sans Arabic */
+  :lang(ar) .srv-name, :lang(ku) .srv-name { font-family: 'Noto Sans Arabic', sans-serif; font-size: 0.88rem; }
+  :lang(ar) .srv-desc, :lang(ku) .srv-desc { font-family: 'Noto Sans Arabic', sans-serif; font-size: 0.78rem; }
+  :lang(ar) .sec-title, :lang(ku) .sec-title { font-size: 1.8rem; }
+  :lang(ar) .cta-title, :lang(ku) .cta-title { font-size: 1.6rem; }
+  :lang(ar) .hero-tagline, :lang(ku) .hero-tagline { font-family: 'Noto Sans Arabic', sans-serif; }
+  :lang(ar) .info-val, :lang(ku) .info-val { font-family: 'Noto Sans Arabic', sans-serif; }
+  :lang(ar) .cta-sub, :lang(ku) .cta-sub { font-family: 'Noto Sans Arabic', sans-serif; }
+  :lang(ar) .sec-sub, :lang(ku) .sec-sub { font-family: 'Noto Sans Arabic', sans-serif; }
+
+  /* ── INFO BAR — locked direction, fixed row height ── */
+  .info-bar { background: var(--dark2); border-top: 1px solid rgba(201,168,76,0.15); border-bottom: 1px solid rgba(201,168,76,0.15); padding: 0 2.5rem; }
+  .info-grid { max-width: 680px; margin: 0 auto; }
+  .info-item { display: flex; align-items: center; gap: 1rem; height: 56px !important; min-height: 56px !important; max-height: 56px !important; border-bottom: 1px solid rgba(201,168,76,0.08); direction: ltr !important; overflow: hidden !important; }
+  .info-item:last-child { border-bottom: none; }
+  .info-icon { font-size: 1.2rem; flex-shrink: 0; width: 24px; text-align: center; }
+  .info-label { font-family: 'Poppins', sans-serif; font-size: 0.72rem; letter-spacing: 0.15em; color: var(--gold); text-transform: uppercase; flex-shrink: 0; width: 88px; font-weight: 700; white-space: nowrap; }
+  .info-val { font-family: 'Poppins', sans-serif; color: rgba(232,220,200,0.85); font-size: 0.97rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 400; }
+
+  /* ── CTA ── */
+  .cta-bar { text-align: center; padding: 5rem 2rem; direction: ltr !important; }
+  .cta-title { font-family: 'Cinzel Decorative', serif; font-size: 2rem; color: var(--cream); margin-bottom: 0.7rem; }
+  .cta-sub { font-family: 'Poppins', sans-serif; color: rgba(232,220,200,0.6); font-size: 1.1rem; margin-bottom: 2rem; font-weight: 400; }
+
+  /* ── FOOTER ── */
+  footer { background: #080705; border-top: 1px solid rgba(201,168,76,0.12); padding: 2rem; text-align: center; direction: ltr !important; }
+  .footer-logo { font-family: 'Cinzel Decorative', serif; color: var(--gold); margin-bottom: 0.4rem; font-size: 1rem; }
+  .footer-copy { font-family: 'Poppins', sans-serif; color: rgba(232,220,200,0.25); font-size: 0.85rem; font-weight: 400; }
+
+  /* ── WHATSAPP ── */
+  .wa-btn { position: fixed; bottom: 1.5rem; right: 1.5rem; background: #25D366; width: 54px; height: 54px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 20px rgba(37,211,102,0.4); z-index: 200; text-decoration: none; transition: transform 0.2s; }
+  .wa-btn:hover { transform: scale(1.1); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .services { grid-template-columns: 1fr; }
+    .srv { height: 80px; border-right: none !important; }
+    .srv:nth-last-child(-n+2) { border-bottom: 1px solid rgba(201,168,76,0.1); }
+    .srv:last-child { border-bottom: none; }
+  }
+</style>
+
+
+</head>
+<body>
+
+<!-- NAV: centered logo, lang switcher below, links below that -->
+<nav>
+  <div class="nav-left">
+    <div class="nav-logo">⚔ Viking Barber</div>
+    <div class="lang-switcher">
+      <button class="lang-btn active" onclick="setLang('en',this)">English</button>
+      <button class="lang-btn" onclick="setLang('ar',this)">عربي</button>
+      <button class="lang-btn" onclick="setLang('ku',this)">کوردی</button>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#services" data-key="nav_services">Services</a></li>
+    <li><a href="#info" data-key="nav_info">Info</a></li>
+    <li><a href="#book" data-key="nav_book">Book</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-tag" data-key="hero_tag">Erbil's Premier Barbershop</p>
+  <h1 class="hero-title">VIKING</h1>
+  <h2 class="hero-sub">BARBER</h2>
+  <div class="hero-divider"></div>
+  <p class="hero-tagline" data-key="hero_tagline">Where Warriors Are Groomed & Legends Are Made</p>
+  <div class="hero-btns">
+    <a href="#book" class="btn btn-gold" data-key="btn_book">Book Now</a>
+    <a href="#services" class="btn btn-outline" data-key="btn_services">Our Services</a>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="sec-header">
+    <h2 class="sec-title" data-key="sec_services">Services</h2>
+    <p class="sec-sub" data-key="sec_services_sub">Crafted for the modern warrior</p>
+  </div>
+  <div class="services">
+    <div class="srv">
+      <div class="srv-icon-wrap"><div class="srv-icon">✂️</div><div class="srv-price">5,000 IQD</div></div>
+      <div class="srv-text"><div class="srv-name" data-key="s1_name">Haircut</div><div class="srv-desc" data-key="s1_desc">Precision cut styled to perfection</div></div>
+    </div>
+    <div class="srv">
+      <div class="srv-icon-wrap"><div class="srv-icon">🧔</div><div class="srv-price">3,000 IQD</div></div>
+      <div class="srv-text"><div class="srv-name" data-key="s2_name">Beard Trim</div><div class="srv-desc" data-key="s2_desc">Shape and define your beard</div></div>
+    </div>
+    <div class="srv">
+      <div class="srv-icon-wrap"><div class="srv-icon">🔥</div><div class="srv-price">4,000 IQD</div></div>
+      <div class="srv-text"><div class="srv-name" data-key="s3_name">Hot Towel Shave</div><div class="srv-desc" data-key="s3_desc">Straight razor with hot towel ritual</div></div>
+    </div>
+    <div class="srv">
+      <div class="srv-icon-wrap"><div class="srv-icon">⚔️</div><div class="srv-price">10,000 IQD</div></div>
+      <div class="srv-text"><div class="srv-name" data-key="s4_name">Full Package</div><div class="srv-desc" data-key="s4_desc">Haircut + beard + hot towel shave</div></div>
+    </div>
+    <div class="srv">
+      <div class="srv-icon-wrap"><div class="srv-icon">💆</div><div class="srv-price">6,000 IQD</div></div>
+      <div class="srv-text"><div class="srv-name" data-key="s5_name">Scalp Treatment</div><div class="srv-desc" data-key="s5_desc">Deep conditioning & scalp massage</div></div>
+    </div>
+    <div class="srv">
+      <div class="srv-icon-wrap"><div class="srv-icon">👦</div><div class="srv-price">3,000 IQD</div></div>
+      <div class="srv-text"><div class="srv-name" data-key="s6_name">Kids Cut</div><div class="srv-desc" data-key="s6_desc">Gentle & precise for little ones</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- INFO -->
+<div class="info-bar" id="info">
+  <div class="info-grid">
+    <div class="info-item">
+      <div class="info-icon">📍</div>
+      <div class="info-label" data-key="info_loc">Location</div>
+      <div class="info-val" data-key="info_loc_val">Erbil, Kurdistan, Iraq</div>
+    </div>
+    <div class="info-item">
+      <div class="info-icon">🕐</div>
+      <div class="info-label" data-key="info_hours">Hours</div>
+      <div class="info-val" data-key="info_hours_val">Sat – Thu &nbsp;·&nbsp; 9:00 AM – 10:00 PM</div>
+    </div>
+    <div class="info-item">
+      <div class="info-icon">📞</div>
+      <div class="info-label" data-key="info_contact">Contact</div>
+      <div class="info-val">+964 751 114 0257</div>
+    </div>
+  </div>
+</div>
+
+<!-- BOOK CTA -->
+<div class="cta-bar" id="book">
+  <h3 class="cta-title" data-key="cta_title">Ready for Your Transformation?</h3>
+  <p class="cta-sub" data-key="cta_sub">Book via WhatsApp — fast & easy</p>
+  <a href="https://wa.me/9647511140257" class="btn btn-gold" data-key="btn_wa">📱 WhatsApp Us</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">⚔ Viking Barber</div>
+  <p class="footer-copy">© 2025 Viking Barber — Erbil, Kurdistan</p>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/9647511140257" class="wa-btn">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="26" height="26" fill="white">
+    <path d="M16 0C7.163 0 0 7.163 0 16c0 2.833.738 5.493 2.031 7.807L0 32l8.418-2.007A15.93 15.93 0 0016 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.333a13.27 13.27 0 01-6.747-1.833l-.483-.287-5 1.193 1.213-4.867-.317-.5A13.267 13.267 0 012.667 16C2.667 8.637 8.637 2.667 16 2.667S29.333 8.637 29.333 16 23.363 29.333 16 29.333zm7.293-9.96c-.4-.2-2.367-1.167-2.733-1.3-.367-.133-.633-.2-.9.2-.267.4-1.033 1.3-1.267 1.567-.233.267-.467.3-.867.1-.4-.2-1.687-.623-3.213-1.983-1.187-1.06-1.987-2.367-2.22-2.767-.233-.4-.025-.617.175-.817.18-.18.4-.467.6-.7.2-.233.267-.4.4-.667.133-.267.067-.5-.033-.7-.1-.2-.9-2.167-1.233-2.967-.324-.78-.654-.674-.9-.686l-.767-.013c-.267 0-.7.1-1.067.5-.367.4-1.4 1.367-1.4 3.333s1.433 3.867 1.633 4.133c.2.267 2.82 4.307 6.833 6.033.955.413 1.7.66 2.28.843.958.305 1.83.262 2.52.159.768-.115 2.367-.967 2.7-1.9.333-.933.333-1.733.233-1.9-.1-.167-.367-.267-.767-.467z"/>
+  </svg>
+</a>
+
+<script>
+const T = {
+  en: { dir:'ltr',
+    nav_services:'Services', nav_info:'Info', nav_book:'Book',
+    hero_tag:"Erbil's Premier Barbershop",
+    hero_tagline:'Where Warriors Are Groomed & Legends Are Made',
+    btn_book:'Book Now', btn_services:'Our Services',
+    sec_services:'Services', sec_services_sub:'Crafted for the modern warrior',
+    s1_name:'Haircut',         s1_desc:'Precision cut styled to perfection',
+    s2_name:'Beard Trim',      s2_desc:'Shape and define your beard',
+    s3_name:'Hot Towel Shave', s3_desc:'Straight razor with hot towel ritual',
+    s4_name:'Full Package',    s4_desc:'Haircut + beard + hot towel shave',
+    s5_name:'Scalp Treatment', s5_desc:'Deep conditioning & scalp massage',
+    s6_name:'Kids Cut',        s6_desc:'Gentle & precise for little ones',
+    info_loc:'Location', info_loc_val:'Erbil, Kurdistan, Iraq',
+    info_hours:'Hours',  info_hours_val:'Sat – Thu &nbsp;·&nbsp; 9:00 AM – 10:00 PM',
+    info_contact:'Contact',
+    cta_title:'Ready for Your Transformation?',
+    cta_sub:'Book via WhatsApp — fast & easy',
+    btn_wa:'📱 WhatsApp Us'
+  },
+  ar: { dir:'rtl',
+    nav_services:'الخدمات', nav_info:'معلومات', nav_book:'حجز',
+    hero_tag:'أفضل حلاق في أربيل',
+    hero_tagline:'حيث يُصنع المحاربون وتُولد الأساطير',
+    btn_book:'احجز الآن', btn_services:'خدماتنا',
+    sec_services:'الخدمات', sec_services_sub:'مصممة للمحارب الحديث',
+    s1_name:'قص الشعر',              s1_desc:'قص دقيق بأسلوب احترافي',
+    s2_name:'تشذيب اللحية',          s2_desc:'تشكيل وتحديد مثالي للحية',
+    s3_name:'حلاقة بالمنشفة الساخنة',s3_desc:'موس كلاسيكي مع منشفة ساخنة',
+    s4_name:'الباقة الكاملة',        s4_desc:'قص + لحية + حلاقة بالمنشفة',
+    s5_name:'علاج فروة الرأس',       s5_desc:'ترطيب عميق وتدليك مريح',
+    s6_name:'قص شعر الأطفال',        s6_desc:'دقيق ولطيف للصغار',
+    info_loc:'الموقع',    info_loc_val:'أربيل، كردستان، العراق',
+    info_hours:'الدوام',  info_hours_val:'السبت – الخميس &nbsp;·&nbsp; ٩ص – ١٠م',
+    info_contact:'التواصل',
+    cta_title:'هل أنت مستعد للتحول؟',
+    cta_sub:'احجز عبر واتساب — سريع وسهل',
+    btn_wa:'📱 راسلنا على واتساب'
+  },
+  ku: { dir:'rtl',
+    nav_services:'خزمەتگوزاری', nav_info:'زانیاری', nav_book:'حجز',
+    hero_tag:'باشترین بەربەری هەولێر',
+    hero_tagline:'شوێنێک کە شەڕکاران جوان دەکاتەوە',
+    btn_book:'ئێستا حجز بکە', btn_services:'خزمەتگوزاریەکانمان',
+    sec_services:'خزمەتگوزاری', sec_services_sub:'بۆ شەڕکارە مۆدێرنەکان',
+    s1_name:'بریکردنی قژ',          s1_desc:'بری تەواو و پیشەیی',
+    s2_name:'چاككردنى ریش',         s2_desc:'شێوەدان و دیاریکردنی ریش',
+    s3_name:'شیفرەی مەندێلی گەرم',  s3_desc:'شیفرەی کلاسیک لەگەڵ مەندێل',
+    s4_name:'پاکێجی تەواو',         s4_desc:'قژ + ریش + شیفرەی گەرم',
+    s5_name:'چارەسەری سەر',         s5_desc:'ئاومەندکردنی قووڵ و ماژ',
+    s6_name:'قژی منداڵان',          s6_desc:'ئارام و دروست بۆ بچووکان',
+    info_loc:'شوێن',     info_loc_val:'هەولێر، کوردستان، عێراق',
+    info_hours:'کاتەکان', info_hours_val:'شەممە – پێنجشەممە &nbsp;·&nbsp; ٩ب – ١٠ش',
+    info_contact:'پەیوەندی',
+    cta_title:'ئامادەی گۆڕانکاری؟',
+    cta_sub:'لە ڕێگەی واتساپ حجز بکە — خێرا و ئاسان',
+    btn_wa:'📱 واتساپمان بکە'
+  }
+};
+
+function setLang(lang, btn) {
+  const t = T[lang];
+  document.documentElement.setAttribute('lang', lang);
+  // direction stays ltr always — only text content changes
+  document.querySelectorAll('[data-key]').forEach(el => {
+    const v = t[el.dataset.key];
+    if (v !== undefined) el.innerHTML = v;
+  });
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
